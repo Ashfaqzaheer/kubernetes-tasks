@@ -1,0 +1,12 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: hpa-service
+ 
+spec:
+  selector:
+    app: hpa-demo
+  ports:
+   - port: 80
+     targetPort: 80
+
