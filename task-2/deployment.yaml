@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-secrets-app
+  labels:
+    app: config-secrets-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: config-secrets-demo
+  template:
+    metadata:
+      labels:
+        app: config-secrets-demo
+    spec:
+      containers:
+        - name: busybox
+          image: busybox:1.36
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "ENV VAR (ConfigMap): $APP_MESSAGE";
+              echo "Secret from file:";
+              cat /etc/secret/secret.txt;
+              sleep 3600
+          env:
+            - name: APP_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: APP_MESSAGE
+          volumeMounts:
+            - name: secret-volume
+              mountPath: /etc/secret
+              readOnly: true
+      volumes:
+        - name: secret-volume
+          secret:
+            secretName: app-secret
+
