@@ -1,0 +1,13 @@
+replicaCount: 2
+
+service:
+  type: ClusterIP
+
+resources:
+  limits:
+    cpu: "300m"
+    memory: "512Mi"
+  requests:
+    cpu: "200m"
+    memory: "256Mi"
+
